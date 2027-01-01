@@ -1,72 +1,27 @@
-// FROSTLINE BUTTON - shared constants for the sheet, the stones and the match.
-// The sheet runs left to right on a 1280x720 canvas: hack on the left, house on
-// the right, so a whole end reads in one glance from above.
-
-export const VIEW = { w: 1280, h: 720 };
-
-export const SHEET = {
-  left: 36,
-  right: 1244,
-  top: 104,
-  bottom: 648,
-  centreY: 376,
-  hackX: 148,
-  nearHogX: 322,
-  farHogX: 884,
-  backX: 1196,
-  houseX: 1052,
-  houseY: 376,
-  rings: [112, 76, 42, 15], // outer to button
-};
-
-export const STONE_R = 17;
-
-// Friction is a plain deceleration. Sweeping melts a lane in front of the
-// stone, which drops the deceleration and also straightens the curl, the two
-// things a real brush does to pebbled ice.
-export const ICE = {
-  friction: 58, // px/s^2 on untouched pebble
-  sweptFriction: 43, // px/s^2 inside a freshly brushed lane
-  curl: 26, // lateral px/s^2 at full spin as the stone dies
-  sweptCurlShare: 0.45, // sweeping keeps only this share of the curl
-  restitution: 0.93, // stone on stone
-  boardRestitution: 0.42, // stone on the side boards
-  stopSpeed: 4, // below this the stone is at rest
-};
-
-export const MATCH = {
-  ends: 4,
-  stonesPerTeam: 4,
-  powerMin: 195,
-  powerMax: 525,
-  powerDraw: 326, // roughly button weight from the hack on plain ice
-};
-
-export const TEAMS = {
-  you: {
-    id: 'you',
-    label: 'YOU',
-    skip: 'Skip Mara Venn',
-    stone: '#d7263d',
-    stoneDark: '#8f1224',
-    stoneLight: '#ff7a8a',
-    cloth: '#ffd9de',
-  },
-  ai: {
-    id: 'ai',
-    label: 'AURORA AC',
-    skip: 'Skip Ilya Sorin',
-    stone: '#1d6fd1',
-    stoneDark: '#0d3f7d',
-    stoneLight: '#7db9f2',
-    cloth: '#d8ebff',
-  },
-};
-
-export const SHOT_CALLS = ['DRAW', 'GUARD', 'TAKEOUT', 'FREEZE', 'RAISE'];
-
-export const DIFFICULTY = [
-  { name: 'CLUB', aimError: 0.016, powerError: 17, sweep: 0.35 },
-  { name: 'PROVINCIAL', aimError: 0.009, powerError: 10, sweep: 0.6 },
-  { name: 'NATIONAL', aimError: 0.0045, powerError: 5.5, sweep: 0.85 },
+// Sheet geometry and match shape for Frostline Button.
+export const W = 1280;
+export const H = 720;
+export const SHEET = { x: 56, y: 118, w: 1168, h: 452 };
+export const HOUSE = { x: 982, y: 344, r: 168 };
+export const HACK = { x: 150, y: 344 };
+export const STONE_R = 21;
+export const ENDS = 4;
+export const STONES_PER_TEAM = 4;
+export const TEAMS = [
+  { id: "you", name: "YOU", club: "FROSTLINE", main: "#e63946", dark: "#8f1622", light: "#ffb3ba" },
+  { id: "ai", name: "AURORA AC", club: "AURORA AC", main: "#1d7fe0", dark: "#0b3f78", light: "#a9d8ff" }
 ];
+export const SHOT_CALLS = ["DRAW TO THE BUTTON", "GUARD THE HOUSE", "TAKEOUT!", "FREEZE ON IT", "RAISE IT IN", "HIT AND ROLL"];
+export const WEIGHT_MARKS = [
+  { v: 0.34, label: "GUARD" },
+  { v: 0.52, label: "DRAW" },
+  { v: 0.68, label: "BUTTON" },
+  { v: 0.86, label: "TAKEOUT" },
+  { v: 1.0, label: "PEEL" }
+];
+export function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+export function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+export function seeded(seed) {
+  let s = (seed * 2654435761) >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}

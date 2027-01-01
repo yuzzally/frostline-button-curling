@@ -1,48 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FROSTLINE BUTTON — aurora-lane curling</title>
-<meta name="description" content="A complete curling match against the Aurora AC skip. Sweep an aurora lane into the ice: the brush trail melts friction and straightens the curl. 4 ends, hammer, guards, takeouts, 9,999 seeded sheets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FROSTLINE BUTTON — Aurora Curling Championship</title>
 <link rel="icon" href="data:,">
 <style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: #06101f;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  }
-  #wrap {
-    width: min(1280px, 100vw);
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1280 / 720;
-    border-radius: 10px;
-    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
-    cursor: crosshair;
-    touch-action: none;
-  }
-  p {
-    color: #9fc6e8;
-    text-align: center;
-    font-size: 14px;
-    margin: 10px 8px 16px;
-  }
+html,body{margin:0;height:100%;background:#06121f;overflow:hidden}
+#rink{display:block;width:100vw;height:100vh}
 </style>
 </head>
 <body>
-<div id="wrap">
-  <canvas id="game" width="1280" height="720"></canvas>
-  <p>Mouse aims · wheel sets weight · Q/E sets handle · SPACE throws · hold SPACE and wiggle to sweep the aurora lane · H help · M mute · R restart</p>
-</div>
+<canvas id="rink" width="1280" height="720" aria-label="Frostline Button curling game"></canvas>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>
